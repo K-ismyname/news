@@ -1,0 +1,16 @@
+# 신문사별 카테고리 RSS 피드 + 공통 카테고리 매핑
+# category 는 공통 카테고리(정치/경제/사회/국제/IT) 중 하나
+feeds:
+  - source: 연합뉴스
+    category: 정치
+    url: https://www.yna.co.kr/rss/politics.xml
+  - source: 연합뉴스
+    category: 경제
+    url: https://www.yna.co.kr/rss/economy.xml
+  - source: 한겨레
+    category: 정치
+    url: https://www.hani.co.kr/rss/politics/
+  - source: 경향신문
+    category: 사회
+    url: https://www.khan.co.kr/rss/rssdata/society_news.xml
+# 카테고리 추가는 위 목록에 feed 항목을 더 넣으면 된다.
