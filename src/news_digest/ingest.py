@@ -9,8 +9,13 @@ from .models import Article
 
 
 def _entry_datetime(entry) -> datetime | None:
-    """feedparser 의 published_parsed(struct_time)를 UTC datetime 으로 바꾼다."""
-    t = entry.get("published_parsed")
+    """기사 발행시각을 UTC datetime 으로 반환한다.
+
+    신문사마다 RSS 날짜 필드가 달라(연합=pubDate, 한겨레·경향=dc:date 등)
+    feedparser 가 published_parsed 또는 updated_parsed 중 하나만 채운다.
+    둘 다 없으면 None.
+    """
+    t = entry.get("published_parsed") or entry.get("updated_parsed")
     if t is None:
         return None
     return datetime(*t[:6], tzinfo=timezone.utc)

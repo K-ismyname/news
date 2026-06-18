@@ -4,7 +4,7 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from pathlib import Path
 
-import anthropic
+from openai import OpenAI
 
 from . import ingest, normalize, render, send, summarize
 from .config import load_feeds, load_settings
@@ -29,7 +29,7 @@ def run() -> None:
     articles = normalize.filter_recent(collect(feeds), now=now, hours=24)
     grouped = normalize.group_by_category(articles)
 
-    client = anthropic.Anthropic()
+    client = OpenAI()
     digests = summarize.summarize_all(client, settings["model"], grouped)
 
     links_by_category = {

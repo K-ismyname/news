@@ -1,7 +1,7 @@
-# 카테고리별 기사 목록을 Claude 로 요약하고 중복 사건을 묶는다
+# 카테고리별 기사 목록을 OpenAI 로 요약하고 중복 사건을 묶는다
 from __future__ import annotations
 
-import anthropic
+from openai import OpenAI
 
 from .models import Article, CategoryDigest
 
@@ -22,25 +22,25 @@ def _build_prompt(articles: list[Article], category: str) -> str:
 
 
 def summarize_category(
-    client: anthropic.Anthropic,
+    client: OpenAI,
     model: str,
     category: str,
     articles: list[Article],
 ) -> CategoryDigest:
     """한 카테고리의 기사 목록을 요약해 CategoryDigest 를 반환한다."""
-    response = client.messages.parse(
+    completion = client.beta.chat.completions.parse(
         model=model,
-        max_tokens=16000,
-        thinking={"type": "adaptive"},
-        system=SYSTEM,
-        messages=[{"role": "user", "content": _build_prompt(articles, category)}],
-        output_format=CategoryDigest,
+        messages=[
+            {"role": "system", "content": SYSTEM},
+            {"role": "user", "content": _build_prompt(articles, category)},
+        ],
+        response_format=CategoryDigest,
     )
-    return response.parsed_output
+    return completion.choices[0].message.parsed
 
 
 def summarize_all(
-    client: anthropic.Anthropic,
+    client: OpenAI,
     model: str,
     grouped: dict[str, list[Article]],
 ) -> dict[str, CategoryDigest]:

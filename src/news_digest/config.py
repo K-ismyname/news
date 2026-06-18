@@ -18,7 +18,7 @@ def load_settings() -> dict:
     """.env 에서 SMTP·모델·주소 설정을 읽어 dict 로 반환한다."""
     load_dotenv()
     return {
-        "model": os.environ.get("NEWS_DIGEST_MODEL", "claude-opus-4-8"),
+        "model": os.environ.get("NEWS_DIGEST_MODEL", "gpt-4o"),
         "smtp_host": os.environ["SMTP_HOST"],
         "smtp_port": int(os.environ["SMTP_PORT"]),
         "smtp_user": os.environ["SMTP_USER"],
