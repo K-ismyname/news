@@ -32,11 +32,8 @@ def run() -> None:
     client = OpenAI()
     digests = summarize.summarize_all(client, settings["model"], grouped)
 
-    links_by_category = {
-        category: [a.link for a in arts] for category, arts in grouped.items()
-    }
     date_str = now.astimezone().strftime("%Y-%m-%d")
-    html = render.render_html(digests, links_by_category, date_str)
+    html = render.render_html(digests, grouped, date_str)
 
     send.send_email(html, subject=f"[{date_str}] 오늘의 뉴스 요약", settings=settings)
     print(f"발송 완료: {date_str}, 카테고리 {len(digests)}개")
