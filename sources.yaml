@@ -1,16 +1,63 @@
 # 신문사별 카테고리 RSS 피드 + 공통 카테고리 매핑
-# category 는 공통 카테고리(정치/경제/사회/국제/IT) 중 하나
+# category 는 공통 카테고리(정치/경제/사회/국제) 중 하나.
+# 통신(연합)·보수(조선·동아)·진보(경향)·경제지(매경)·중도(서울)로 균형을 맞춘다.
+# 주의: RSS에 발행시각이 없는 피드(예: 한겨레)는 24시간 필터를 통과하지 못해 제외했다.
 feeds:
+  # ── 정치 ──
   - source: 연합뉴스
     category: 정치
     url: https://www.yna.co.kr/rss/politics.xml
+  - source: 조선일보
+    category: 정치
+    url: https://www.chosun.com/arc/outboundfeeds/rss/category/politics/?outputType=xml
+  - source: 동아일보
+    category: 정치
+    url: https://rss.donga.com/politics.xml
+  - source: 경향신문
+    category: 정치
+    url: https://www.khan.co.kr/rss/rssdata/politic_news.xml
+  - source: 매일경제
+    category: 정치
+    url: https://www.mk.co.kr/rss/30200030/
+  - source: 서울신문
+    category: 정치
+    url: https://www.seoul.co.kr/xml/rss/rss_politics.xml
+
+  # ── 경제 ──
   - source: 연합뉴스
     category: 경제
     url: https://www.yna.co.kr/rss/economy.xml
-  - source: 한겨레
-    category: 정치
-    url: https://www.hani.co.kr/rss/politics/
+  - source: 동아일보
+    category: 경제
+    url: https://rss.donga.com/economy.xml
+  - source: 경향신문
+    category: 경제
+    url: https://www.khan.co.kr/rss/rssdata/economy_news.xml
+  - source: 매일경제
+    category: 경제
+    url: https://www.mk.co.kr/rss/30100041/
+
+  # ── 사회 ──
+  - source: 연합뉴스
+    category: 사회
+    url: https://www.yna.co.kr/rss/society.xml
+  - source: 동아일보
+    category: 사회
+    url: https://rss.donga.com/national.xml
   - source: 경향신문
     category: 사회
     url: https://www.khan.co.kr/rss/rssdata/society_news.xml
-# 카테고리 추가는 위 목록에 feed 항목을 더 넣으면 된다.
+  - source: 서울신문
+    category: 사회
+    url: https://www.seoul.co.kr/xml/rss/rss_society.xml
+
+  # ── 국제 ──
+  - source: 연합뉴스
+    category: 국제
+    url: https://www.yna.co.kr/rss/international.xml
+  - source: 동아일보
+    category: 국제
+    url: https://rss.donga.com/international.xml
+  - source: 경향신문
+    category: 국제
+    url: https://www.khan.co.kr/rss/rssdata/kh_world.xml
