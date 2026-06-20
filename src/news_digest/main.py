@@ -28,8 +28,9 @@ def run() -> None:
 
     articles = normalize.filter_recent(collect(feeds), now=now, hours=24)
     grouped = normalize.group_by_category(articles)
+    grouped = normalize.cap_balanced(grouped, settings["max_per_category"])
 
-    client = OpenAI()
+    client = OpenAI(max_retries=5)
     digests = summarize.summarize_all(client, settings["model"], grouped)
 
     date_str = now.astimezone().strftime("%Y-%m-%d")
