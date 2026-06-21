@@ -20,6 +20,7 @@ def load_settings() -> dict:
     return {
         "model": os.environ.get("NEWS_DIGEST_MODEL", "gpt-4o"),
         "max_per_category": int(os.environ.get("NEWS_DIGEST_MAX_PER_CATEGORY", "30")),
+        "window_hours": int(os.environ.get("NEWS_DIGEST_WINDOW_HOURS", "24")),
         "smtp_host": os.environ["SMTP_HOST"],
         "smtp_port": int(os.environ["SMTP_PORT"]),
         "smtp_user": os.environ["SMTP_USER"],

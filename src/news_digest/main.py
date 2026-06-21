@@ -26,7 +26,7 @@ def run() -> None:
     feeds = load_feeds(SOURCES_PATH)
     now = datetime.now(timezone.utc)
 
-    articles = normalize.filter_recent(collect(feeds), now=now, hours=24)
+    articles = normalize.filter_recent(collect(feeds), now=now, hours=settings["window_hours"])
     grouped = normalize.group_by_category(articles)
     grouped = normalize.cap_balanced(grouped, settings["max_per_category"])
 
@@ -36,7 +36,7 @@ def run() -> None:
     date_str = now.astimezone().strftime("%Y-%m-%d")
     html = render.render_html(digests, grouped, date_str)
 
-    send.send_email(html, subject=f"[{date_str}] 오늘의 뉴스 요약", settings=settings)
+    send.send_email(html, subject=f"[{date_str}] 주간 뉴스 요약", settings=settings)
     print(f"발송 완료: {date_str}, 카테고리 {len(digests)}개")
 
 
