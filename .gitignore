@@ -5,3 +5,4 @@ preview.html
 preview_run.py
 *.log
 digest.err
+.DS_Store
