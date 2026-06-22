@@ -21,6 +21,14 @@ def group_by_category(articles: list[Article]) -> dict[str, list[Article]]:
     return dict(grouped)
 
 
+def group_by_source(articles: list[Article]) -> dict[str, list[Article]]:
+    """기사를 신문사(source)별로 묶는다 (신문별 분리 발송용)."""
+    grouped: dict[str, list[Article]] = defaultdict(list)
+    for a in articles:
+        grouped[a.source].append(a)
+    return dict(grouped)
+
+
 def cap_balanced(
     grouped: dict[str, list[Article]], limit: int
 ) -> dict[str, list[Article]]:

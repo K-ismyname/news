@@ -18,14 +18,15 @@ class Article(BaseModel):
 
 
 class Issue(BaseModel):
-    """카테고리 안의 핵심 이슈 하나 (LLM 출력)."""
+    """핵심 이슈 하나 (LLM 출력). 같은 신문 안에서 topic(주제 섹션)으로 묶인다."""
 
+    topic: str  # 주제(섹션) 라벨 — 예: 구정·행정, 인사, 지방선거
     headline: str
     summary: str
     source_indices: list[int]  # 입력 기사 목록에서의 인덱스
 
 
 class CategoryDigest(BaseModel):
-    """한 카테고리의 요약 결과 (LLM 출력)."""
+    """한 신문의 요약 결과 (LLM 출력). 주제별로 묶인 이슈 목록."""
 
     issues: list[Issue]

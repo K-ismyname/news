@@ -27,17 +27,20 @@ def run() -> None:
     now = datetime.now(timezone.utc)
 
     articles = normalize.filter_recent(collect(feeds), now=now, hours=settings["window_hours"])
-    grouped = normalize.group_by_category(articles)
-    grouped = normalize.cap_balanced(grouped, settings["max_per_category"])
+    by_paper = normalize.group_by_source(articles)
+    by_paper = normalize.cap_balanced(by_paper, settings["max_per_category"])
 
     client = OpenAI(max_retries=5)
-    digests = summarize.summarize_all(client, settings["model"], grouped)
-
     date_str = now.astimezone().strftime("%Y-%m-%d")
-    html = render.render_html(digests, grouped, date_str)
 
-    send.send_email(html, subject=f"[{date_str}] 주간 뉴스 요약", settings=settings)
-    print(f"발송 완료: {date_str}, 카테고리 {len(digests)}개")
+    # 신문별로 따로 요약하고 따로 메일을 보낸다.
+    for paper, arts in by_paper.items():
+        digest = summarize.summarize_paper(client, settings["model"], paper, arts)
+        html = render.render_paper(paper, digest, arts, date_str)
+        send.send_email(html, subject=f"[{date_str}] {paper} 주간 요약", settings=settings)
+        print(f"발송: {paper} ({len(arts)}건, 이슈 {len(digest.issues)}개)")
+
+    print(f"완료: {len(by_paper)}개 신문, {date_str}")
 
 
 if __name__ == "__main__":

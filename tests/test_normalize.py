@@ -6,6 +6,7 @@ from src.news_digest.normalize import (
     cap_balanced,
     filter_recent,
     group_by_category,
+    group_by_source,
 )
 
 
@@ -62,6 +63,20 @@ def test_cap_balanced_limits_and_diversifies():
     assert len(sources) == 4
     # 라운드로빈: 출처 깊이보다 다양성 우선 → A,B,A,B
     assert sources == ["A", "B", "A", "B"]
+
+
+def test_group_by_source():
+    articles = [
+        _article("a", "정치", 1, source="중구신문"),
+        _article("b", "정치", 1, source="세무신문"),
+        _article("c", "정치", 1, source="중구신문"),
+    ]
+
+    grouped = group_by_source(articles)
+
+    assert set(grouped.keys()) == {"중구신문", "세무신문"}
+    assert len(grouped["중구신문"]) == 2
+    assert len(grouped["세무신문"]) == 1
 
 
 def test_cap_balanced_keeps_all_when_under_limit():
